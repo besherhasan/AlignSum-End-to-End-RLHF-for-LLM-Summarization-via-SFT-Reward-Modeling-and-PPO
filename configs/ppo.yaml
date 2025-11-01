@@ -1,0 +1,30 @@
+run_name: ppo-rlhf
+seed: 42
+policy_model_name: outputs/sft/adapter_model
+reward_model_name: outputs/reward/ckpt
+ref_model_name: google/flan-t5-base
+output_dir: outputs/ppo
+logging_dir: outputs/logs/ppo
+ppo:
+  batch_size: 32
+  mini_batch_size: 8
+  gradient_accumulation_steps: 1
+  learning_rate: 1e-6
+  adaptation_kl_ctrl: true
+  init_kl_coef: 0.05
+  target_kl: 0.1
+  cliprange: 0.2
+  cliprange_value: 0.2
+  vf_coef: 1.0
+  gamma: 1.0
+  lambda: 0.95
+  whiten_rewards: true
+generation:
+  max_new_tokens: 256
+  temperature: 1.0
+  top_p: 0.95
+dataset:
+  name: openai/summarize_from_feedback
+  config: train
+  split: train
+  text_column: info/article

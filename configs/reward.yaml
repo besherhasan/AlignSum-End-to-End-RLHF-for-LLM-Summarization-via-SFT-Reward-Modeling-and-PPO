@@ -1,0 +1,25 @@
+run_name: reward-model
+seed: 42
+model_name: google/flan-t5-base
+output_dir: outputs/reward
+logging_dir: outputs/logs/reward
+train:
+  per_device_train_batch_size: 2
+  per_device_eval_batch_size: 2
+  gradient_accumulation_steps: 16
+  num_train_epochs: 1
+  learning_rate: 1e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  max_source_length: 1024
+  max_target_length: 256
+  fp16: true
+  gradient_checkpointing: true
+dataset:
+  name: openai/summarize_from_feedback
+  config: comparisons
+  split: train
+  eval_split: validation
+  text_column: info/article
+  chosen_column: summaries/chosen
+  rejected_column: summaries/rejected
